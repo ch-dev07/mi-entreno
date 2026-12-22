@@ -1,6 +1,6 @@
 // Guarda la app en el móvil para abrirla sin conexión.
 // Abre siempre la copia guardada y la actualiza por detrás: los cambios se ven la siguiente vez.
-const C = 'mi-entreno-4';
+const C = 'mi-entreno-5';
 const F = ['./', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png',
   'fuentes/barlow-400.woff2', 'fuentes/barlow-500.woff2', 'fuentes/barlow-600.woff2', 'fuentes/condensed-700.woff2', 'fuentes/condensed-700i.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(F)).then(() => self.skipWaiting())));

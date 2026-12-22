@@ -107,7 +107,8 @@ header p{color:#f1d9dc}
 .set.toca{background:var(--soft);margin-inline:-10px;padding:6px 10px}.set.toca .ck{border-color:var(--ok);border-width:3px}
 .ck{transition:background .15s}
 #hor{background:none;border:1px solid var(--line)}
-#rest{background:#c8102e;color:#fff}#rest .big{font-size:46px;line-height:1}
+#rest{background:#c8102e;color:#fff}
+#luz{position:fixed;inset:0;background:#c8102e;opacity:0;pointer-events:none}#luz.ya{animation:luz .8s ease-in-out 3}@keyframes luz{50%{opacity:.75}}#rest .big{font-size:46px;line-height:1}
 #rest button{border-color:#ffffff99}
 .modo button,textarea{border-radius:12px}
 </style>
@@ -130,7 +131,7 @@ select,.sec input[type=date]{width:100%;height:52px;border:1px solid var(--line)
 <div class="sec"><h2>Recuperar una copia</h2><p>Añade los entrenos del archivo. Si un día está en los dos sitios, gana el del archivo.</p><button class="act" id="imp">Elegir archivo</button><input type="file" id="arch" accept=".json,application/json" hidden></div>
 <div class="sec"><h2>Inicio del bloque</h2><p>Para repetir las 8 semanas, elige el martes en que empiezas. Lo anterior sigue en Progreso.</p><input type="date" id="ini" aria-label="Martes de inicio"></div>
 <p id="msg" role="status"></p></div></main>
-<div id="rest" hidden><div class="in"><span class="big" id="clk" role="timer">0:00</span><button id="more">+30 s</button><button id="skip">Saltar</button></div></div>
+<div id="luz" aria-hidden="true"></div><div id="rest" hidden><div class="in"><span class="big" id="clk" role="timer">0:00</span><button id="more">+30 s</button><button id="skip">Saltar</button></div></div>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -248,15 +249,27 @@ $('list').addEventListener('change',ev=>{const{c,e}=at(ev.target);setTimeout(()=
 $('nota').addEventListener('input',()=>{const k=key(w,d),p=D0.sesiones[k]||={};p.fecha=k;p.semana=w+1;p.entreno=DAYS[d].t;p.nota=$('nota').value;touch()});
 $('days').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){d=+b.dataset.d;draw()}});
 $('prev').onclick=()=>{w--;draw()};$('next').onclick=()=>{w++;draw()};
-let end=0,tick=0,ac=null;
-const wake=()=>{try{ac||=new AudioContext();ac.resume()}catch{}};
-const beep=()=>{try{for(const t of[0,.3,.6]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.15)}}catch{}};
-function run(){const s=Math.ceil((end-Date.now())/1000);if(s<=0){clearInterval(tick);$('clk').textContent='A por la siguiente';beep();tick=setTimeout(()=>$('rest').hidden=true,6000);return}$('clk').textContent=(s/60|0)+':'+String(s%60).padStart(2,'0')}
-function start(s){clearInterval(tick);end=Date.now()+s*1000;$('rest').hidden=false;tick=setInterval(run,250);run()}
-$('more').onclick=()=>start(Math.max(0,(end-Date.now())/1000)+30);$('skip').onclick=()=>{clearInterval(tick);$('rest').hidden=true};
+// Avisos del descanso: sonidos cortos que se mezclan con la música, sin pararla
+let end=0,tick=0,ac=null,out=null,cola=[],fin=0;
+const ses=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch{}};
+function wake(){try{if(!ac){ses('ambient');ac=new AudioContext();out=ac.createDynamicsCompressor();out.connect(ac.destination)}if(ac.state!='running')ac.resume().catch(()=>{})}catch{}}
+function pit(t,f,l){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55,t+.01);g.gain.setValueAtTime(.55,t+l-.03);g.gain.linearRampToValueAtTime(0,t+l);o.connect(g).connect(out);o.start(t);o.stop(t+l);cola.push(o)}
+const tri=t=>{pit(t,880,.25);pit(t+.4,880,.25);pit(t+.8,1175,.6)};
+const calla=()=>{for(const o of cola)try{o.stop()}catch{}cola=[]};
+function prep(s){calla();fin=0;if(!ac)return;try{fin=ac.currentTime+s;tri(fin);if(s>15)pit(fin-10,660,.18)}catch{}}
+function acaba(){
+ if(ac&&!(ac.state=='running'&&fin&&Math.abs(ac.currentTime-fin)<1.5)){calla();try{ac.resume().then(()=>tri(ac.currentTime+.05)).catch(()=>{})}catch{}}
+ try{navigator.vibrate?.([300,150,300,150,600])}catch{}
+ $('luz').classList.remove('ya');void $('luz').offsetWidth;$('luz').classList.add('ya');setTimeout(()=>ses('ambient'),3000)}
+function run(){const s=Math.ceil((end-Date.now())/1000);if(s==1||s==11)ses('transient');if(s==8)ses('ambient');
+ if(s<=0){clearInterval(tick);$('clk').textContent='A por la siguiente';acaba();tick=setTimeout(()=>$('rest').hidden=true,6000);return}
+ $('clk').textContent=(s/60|0)+':'+String(s%60).padStart(2,'0')}
+function start(s){clearInterval(tick);clearTimeout(tick);wake();end=Date.now()+s*1000;prep(s);$('rest').hidden=false;tick=setInterval(run,250);run()}
+$('more').onclick=()=>start(Math.max(0,(end-Date.now())/1000)+30);
+$('skip').onclick=()=>{clearInterval(tick);clearTimeout(tick);calla();$('rest').hidden=true};
 // La pantalla no se apaga mientras entrenas
 let lock=null;async function awake(){try{if(!lock||lock.released)lock=await navigator.wakeLock.request('screen')}catch{}}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&lock)awake()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(lock)awake();if(ac&&!$('rest').hidden){wake();const q=(end-Date.now())/1000;if(q>0)prep(q)}});
 // Progreso
 const ALL=DAYS.flatMap(x=>x.x);
 $('sel').innerHTML=DAYS.filter(x=>x.x.length).map(x=>`<optgroup label="${x.t}">${x.x.map(e=>`<option value="${e.id}">${e.n}</option>`).join('')}</optgroup>`).join('');
