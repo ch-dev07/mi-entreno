@@ -1,0 +1,21 @@
+MI ENTRENO
+
+Probarla en el PC: doble clic en index.html.
+
+Ponerla en el móvil (gratis, con GitHub Pages):
+1. Crea una cuenta en github.com.
+2. Crea un repositorio público llamado mi-entreno.
+3. Sube todo lo que hay en esta carpeta, incluida la carpeta "fuentes".
+4. En el repositorio: Settings > Pages > Branch: main > Save.
+5. Espera unos minutos y abre en el móvil la dirección que te da.
+6. Añádela a la pantalla de inicio desde el menú del navegador.
+7. Ábrela desde el icono y apunta siempre ahí.
+
+Importante
+- La rutina es visible para quien tenga la dirección. Tus kilos, notas y horario NO se suben: se quedan en tu móvil.
+- Tu horario está en Documentos\mi-entreno-privado\mi-horario.json. Pásalo al móvil y ábrelo desde la pestaña Copia > Elegir archivo.
+- No subas al repositorio las copias (mi-entreno-FECHA.json).
+- Guarda una copia cada semana en la pestaña Copia.
+
+Cambiar la app: abre esta carpeta en Claude Code y pide el cambio.
+La rutina está en index.html, en la lista DAYS.
