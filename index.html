@@ -85,6 +85,27 @@ textarea{width:100%;min-height:76px;border:1px solid var(--line);border-radius:1
 </style>
 <style>
 /* Estilo deportivo */
+.lis{display:block!important;margin:0!important;padding:0!important;background:none!important}
+.lis ol{list-style:none;margin:10px 0 0;padding:0;counter-reset:n}
+.lis li{counter-increment:n;display:grid;grid-template-columns:38px minmax(0,1fr);align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-size:17px}
+.lis li::before{content:counter(n);font:italic 700 28px/1 "Barlow Condensed",sans-serif;color:var(--ok)}
+.lis .ck{width:100%;height:52px;border-radius:26px;border:2px solid var(--ok);color:var(--ok);font-weight:600;padding:0;margin-top:16px}.lis .ck[aria-pressed=true]{color:var(--okt)}
+/* Tres partes, tres colores */
+#ve[data-f=c]{--ok:light-dark(#b4500b,#ffa05c);--okt:light-dark(#fff,#2d1200);--soft:light-dark(#fdf1e7,#2b1810)}
+#ve[data-f=r]{--ok:light-dark(#0b6478,#6fd0e4);--okt:light-dark(#fff,#04222a);--soft:light-dark(#e9f4f6,#10262c)}
+#fas{position:sticky;top:0;z-index:2;display:flex;gap:6px;background:var(--bg);margin:16px -16px 0;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;border-bottom:1px solid var(--line)}
+#fas button{flex:1 1 auto;height:48px;border:0;border-radius:12px;background:light-dark(#f4eeee,#2a1a1e);color:var(--ink);font-weight:600;padding:0 8px;font-size:15px;line-height:1.15}
+#fas button[aria-pressed=true]{background:var(--ok);color:var(--okt)}
+#cab{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--soft);margin:0 -16px;padding:18px 16px;border-bottom:3px solid var(--ok)}
+#cab:empty{display:none}#cab h2{font-size:42px;color:var(--ok)}#cab span{color:var(--mut)}
+#cab>b{font:italic 700 40px/1 "Barlow Condensed",sans-serif;white-space:nowrap}#cab small{font:500 15px Barlow,sans-serif;color:var(--mut)}
+#sig{display:block;width:100%;height:56px;margin-top:22px;border:0;border-radius:28px;background:var(--soft);color:var(--ink);font-weight:600;font-size:17px}#sig.listo{background:var(--ok);color:var(--okt)}
+#ve .ex:last-child{border-bottom:0}
+.spa .paso{grid-template-columns:38px minmax(0,1fr) 52px;padding:10px 0;margin-top:0;border-bottom:1px solid var(--line);border-radius:0}
+.spa .paso.toca{padding:10px;border-radius:14px;border-color:transparent}
+.nu{font:italic 700 32px/1 "Barlow Condensed",sans-serif;color:var(--ok)}
+.paso strong{font-size:18px}.paso em{font-style:normal;font-weight:600;color:var(--ok);white-space:nowrap;margin-left:4px}.paso small{display:block;font-size:15px;color:var(--mut)}
+.paso.ya strong,.paso.ya em{color:var(--mut)}.spa .av{margin-top:14px}
 :root{--bg:light-dark(#fff,#17090d);--ink:light-dark(#1f0d11,#fbeef0);--soft:light-dark(#f7f1f1,#2a1218);--line:light-dark(#e3d5d6,#4a242c);--mut:light-dark(#6f5a5d,#c7a6ac);--red:#4d0c1a;--ok:light-dark(#c8102e,#ff6277);--okt:light-dark(#fff,#2b0409)}
 h1,h2,.big,.kpi b{font-family:"Barlow Condensed",Barlow,sans-serif!important;font-style:italic!important;font-weight:700!important}
 header{position:relative;overflow:hidden;background:linear-gradient(160deg,#6d1022,#3a0813 75%)}
@@ -114,7 +135,7 @@ header p{color:#f1d9dc}
 </style>
 <main class="in"><div id="ve"><details id="hor"><summary><span id="hs">Horario</span></summary>
 <div class="modo"><button id="mc" data-m="c">Con clase</button><button id="mv" data-m="v">Vacaciones</button></div>
-<ul id="hl"></ul><button class="act" id="hb"></button><div id="hed" hidden><label for="ht">Una línea por cosa, con la hora delante</label><textarea id="ht" rows="7" placeholder="10:00-11:00 Entreno&#10;12:00 Comida"></textarea><button class="act p" id="hg">Guardar horario</button></div><p>Cada día: 115-155 g de proteína y 3-5 g de creatina.</p></details><div id="list"></div>
+<ul id="hl"></ul><button class="act" id="hb"></button><div id="hed" hidden><label for="ht">Una línea por cosa, con la hora delante</label><textarea id="ht" rows="7" placeholder="10:00-11:00 Entreno&#10;12:00 Comida"></textarea><button class="act p" id="hg">Guardar horario</button></div><p>Cada día: 115-155 g de proteína y 3-5 g de creatina.</p></details><div id="fas" role="group" aria-label="Partes del entreno"></div><div id="cab"></div><div id="list"></div><button id="sig"></button>
 <div class="note"><label for="nota"><b>Nota del día</b></label><textarea id="nota" placeholder="Molestias, sensaciones, WOD…"></textarea></div></div>
 <style>
 .sec{padding-block:20px;border-bottom:1px solid var(--line)}.sec h2{font-size:27px;margin-bottom:6px}.sec p{margin:0 0 12px;color:var(--mut)}
@@ -129,7 +150,7 @@ select,.sec input[type=date]{width:100%;height:52px;border:1px solid var(--line)
 <div id="vc" hidden>
 <div class="sec"><h2>Guardar una copia</h2><p>Tus datos solo están en este dispositivo. Guarda una copia cada semana.</p><button class="act p" id="exp">Guardar copia</button><p id="uc" style="margin-top:12px"></p></div>
 <div class="sec"><h2>Recuperar una copia</h2><p>Añade los entrenos del archivo. Si un día está en los dos sitios, gana el del archivo.</p><button class="act" id="imp">Elegir archivo</button><input type="file" id="arch" accept=".json,application/json" hidden></div>
-<div class="sec"><h2>Inicio del bloque</h2><p>Para repetir las 8 semanas, elige el martes en que empiezas. Lo anterior sigue en Progreso.</p><input type="date" id="ini" aria-label="Martes de inicio"></div>
+<div class="sec"><h2>Inicio del bloque</h2><p>Para repetir las 8 semanas, elige el lunes en que empiezas. Lo anterior sigue en Progreso.</p><input type="date" id="ini" aria-label="Lunes de inicio"></div>
 <p id="msg" role="status"></p></div></main>
 <div id="luz" aria-hidden="true"></div><div id="rest" hidden><div class="in"><span class="big" id="clk" role="timer">0:00</span><button id="more">+30 s</button><button id="skip">Saltar</button></div></div>
 <script>
@@ -139,47 +160,97 @@ const r8=(a,z)=>[a,a,a,a,a,a,a,z];
 // id, nombre, series por semana, repeticiones por semana, kg por semana, descanso (s), salto kg, opciones
 const E=(id,n,s,r,kg,d,st,o={})=>({id,n,s,r,kg,d,st,...o});
 const std=(id,n,s,r,dl,d,st,o)=>E(id,n,r8(s,2),r8(r,dl),null,d,st,o);
+// Sesiones de spa: [paso, tiempo, ayuda]. {F} es el tiempo de agua fría de cada semana
+const FRIO=['20-30 s','20-30 s','45-60 s','45-60 s','60-90 s','60-90 s','60-90 s','30-60 s'];
+const SPA=(id,n,dur,nota,pasos)=>({id,n,dur,nota,pasos,s:r8(pasos.length,pasos.length),r:r8('1','1'),kg:null,d:0,st:0,nk:1});
+const P1=['Ducha rápida y agua','2 min','Bebe medio vaso o más antes de entrar.'],PF=['Ducha templada y abrígate','5 min','Sécate bien antes de salir a la calle.'];
+const PS=(t,h)=>['Sauna',t,h],PC=(t,h)=>['Spa caliente, dentro',t,h];
+const TOR=[P1,PS('10 min','Sentado y tranquilo.'),['Ducha templada','1 min','Si quieres, un cubo de agua fría corto.'],PC('10 min','Chorros en espalda y hombros.'),PF];
+// Calentamiento y estiramientos: una lista y un solo círculo para marcar
+const LIS=(id,n,dur,lista)=>({id,n,dur,lista,s:r8(1,1),r:r8('1','1'),kg:null,d:0,st:0,nk:1});
 const DAYS=[
-{k:'M',n:'Martes',t:'Pecho A y tríceps',p:'Calienta 5-8 min y haz 2-3 series ligeras de banca.',x:[
- E('banca','Press banca',r8(4,2),['8','6-8','6-7','5-6','4-5','5','4-5','6'],[80,82.5,85,87.5,90,90,92.5,65],180,2.5,{bar:1}),
- E('inc_manc','Press inclinado con mancuernas',r8(3,2),['10','10-12','8-10','10','8','8-10','6-8','10'],[26,26,28,28,30,30,32,20],120,2,{u:'kg cada una'}),
- E('cruces','Cruces de polea alta a baja',[3,3,3,3,4,4,4,2],r8('12-15','12'),null,90,2.5,{tip:'Aprieta 1 s abajo.',drop:1}),
- std('triceps','Tríceps en polea',3,'10-12','10',75,2.5),
- std('plancha','Plancha',3,'40-60','40',60,0,{nk:1,ru:'segundos'}),
- std('piernas_colg','Elevación de piernas colgado',3,'10-15','10',60,0,{nk:1})]},
-{k:'X',n:'Miércoles',t:'Espalda y bíceps',p:'Calienta 5-8 min y haz 2 series ligeras de dominadas o jalón.',x:[
- std('dominadas','Dominadas',4,'6-10','8',150,2.5,{u:'kg de lastre',zero:1}),
- std('remo_barra','Remo con barra',3,'8-10','8',120,2.5),
- std('remo_polea','Remo en polea',3,'10-12','10',90,2.5),
- std('face_pull','Face pull',3,'15','15',60,2.5),
- std('curl','Curl de bíceps',3,'10-12','10',75,1),
- std('martillo','Curl martillo',2,'10-12','10',60,1,{u:'kg cada una'})]},
-{k:'J',n:'Jueves',t:'CrossFit',p:'Evita los WOD con muchas flexiones, fondos o press.',x:[
- E('crossfit','Clase de CrossFit',r8(1,1),r8('60','60'),null,0,0,{nk:1,ru:'minutos'})]},
-{k:'V',n:'Viernes',t:'3 km, sauna y frío',p:'Tras correr, descansa 10 min y bebe unos 500 ml de agua. Alterna una ronda de sauna y una de frío.',x:[
- E('correr','Correr 3 km suave',r8(1,1),r8('18-22','18-22'),null,600,0,{nk:1,ru:'minutos'}),
- E('sauna','Sauna',r8(2,2),['10','10','10-12','10-12','10-12','10-12','10-12','10'],null,0,0,{nk:1,ru:'minutos'}),
- E('frio','Spa frío',r8(2,2),['20-30','20-30','45-60','45-60','60-90','60-90','60-90','30-60'],null,480,0,{nk:1,ru:'segundos',tip:'Ducha antes, entra despacio y nunca solo. Sal si tiritas fuerte o te mareas. Después, sécate y abrígate.'})]},
-{k:'S',n:'Sábado',t:'Pecho B y hombro',p:'Calienta 5-8 min y haz 2-3 series ligeras de press inclinado.',x:[
- E('inc_barra','Press inclinado con barra',[3,4,4,4,4,4,4,2],['10','8-10','8-10','8','6-8','6-7','5-6','8'],[65,67.5,70,72.5,75,77.5,80,50],150,2.5,{bar:1}),
+{k:'L',n:'Lunes',t:'Torso fuerza',p:'Banca pesada: usa topes o pide ayuda desde los 85 kg.',x:[
+ LIS('cal_l','Calentamiento','10 min, antes',['SkiErg o RowErg suave, 5 min', 'Aperturas con goma, 2 x 15', 'Flexiones lentas, 1 x 8', 'Banca de menos a más: barra x 12, 40 x 8, 60 x 5 y 70 x 2']),
+ E('banca','Press banca',r8(4,2),['8','6-8','6-7','5-6','4-5','5','4-5','6'],[80,82.5,85,87.5,90,90,92.5,65],180,2.5,{bar:1,tip:'Baja en 2-3 s y sube fuerte.'}),
+ E('pendlay','Remo Pendlay con barra',r8(4,2),r8('6-8','6'),[70,72.5,75,77.5,80,82.5,85,55],120,2.5,{tip:'Espalda firme, tirón al ombligo.'}),
+ E('inc_barra','Press inclinado con barra',r8(3,2),['10','8-10','8-10','8','6-8','6-7','5-6','8'],[65,67.5,70,72.5,75,77.5,80,50],150,2.5),
+ std('jalon','Jalón al pecho',3,'8-10','8',120,2.5,{k0:55}),
+ E('cruces','Cruces de polea alta a baja',[3,3,3,3,4,4,4,2],r8('12-15','12'),null,90,1.25,{u:'kg por lado',k0:15,tip:'Aprieta 2 s abajo.',drop:1}),
+ std('triceps_barra','Tríceps en polea con barra',3,'8-12','8',90,2.5,{k0:20,tip:'Codos pegados y quietos.'}),
+ std('piernas_colg','Toes to bar o elevación de piernas',3,'8-12','8',60,0,{nk:1}),
+ LIS('est_l','Estiramientos','4 min, al acabar',['Pecho, con el brazo apoyado en un poste: 2 x 30 s por lado', 'Dorsal, agarrado a una barra: 30 s por lado', 'Tríceps, codo por detrás de la cabeza: 30 s por lado']),
+ SPA('spa_l','Spa: relajar el torso','unos 30 min','Hoy sin spa frío: después de pesas puede frenar el crecimiento.',TOR)]},
+{k:'M',n:'Martes',t:'Pierna',p:'Baja controlado y con la espalda firme.',x:[
+ LIS('cal_m','Calentamiento','10 min, antes',['BikeErg suave, 5 min', 'Sentadillas sin peso, 1 x 10', 'Puente de glúteo, 1 x 15', 'Zancadas sin peso, 8 por pierna', 'Sentadilla de menos a más: barra x 10, 40 x 6 y 60 x 4']),
+ E('sentadilla','Sentadilla con barra',r8(4,2),['8','6-8','8','6-8','8','6-8','5-6','6'],[75,77.5,77.5,80,80,82.5,85,60],180,2.5,{bar:1}),
+ E('rumano','Peso muerto rumano con barra',r8(3,2),r8('8-10','8'),[70,72.5,75,77.5,80,82.5,85,55],150,2.5),
+ E('hip_thrust','Hip thrust con barra',[2,3,3,3,3,3,3,2],r8('8-12','8'),null,120,5,{tip:'Aprieta el glúteo 1 s arriba.'}),
+ E('zancadas','Zancadas con mancuernas',[2,2,2,2,2,2,2,0],r8('10','10'),[18,18,20,20,22,22,24,0],90,2,{u:'kg cada una',ru:'por pierna'}),
+ std('gemelo','Gemelo',3,'10-15','12',60,5),
+ std('abd_polea','Abdominales en polea',3,'12-15','12',60,2.5),
+ LIS('est_m','Estiramientos','5 min, al acabar',['Cuádriceps, de pie: 30 s por pierna', 'Femoral, pierna estirada en un banco: 30 s por pierna', 'Glúteo, tobillo sobre la rodilla: 30 s por pierna', 'Gemelo, contra la pared: 30 s por pierna']),
+ SPA('spa_m','Spa: soltar las piernas','unos 20 min','Sin sauna ni agua fría: solo calor suave.',[P1,PC('12-15 min','Chorros en muslos, glúteos y gemelos.'),PF])]},
+{k:'X',n:'Miércoles',t:'Descanso activo',p:'Corre a un ritmo que te deje hablar. Luego, el spa completo.',x:[
+ LIS('cal_x','Calentamiento','5 min, antes',['Camina rápido, 3 min', 'Balanceos de pierna, 10 por lado', 'Círculos de tobillo, 10 por lado']),
+ E('correr','Correr 3 km suave en la pista',r8(1,1),r8('18-22','18-22'),null,600,0,{nk:1,ru:'minutos',tip:'¿Piernas cargadas del martes? Cámbialo por 20-25 min de BikeErg suave. La cinta curva cansa más: si la usas, ve más lento.'}),
+ LIS('est_x','Estiramientos','3 min, al acabar',['Gemelo, contra la pared: 30 s por pierna', 'Cuádriceps, de pie: 30 s por pierna', 'Flexor de cadera, rodilla al suelo: 30 s por lado']),
+ SPA('spa_x','Spa completo: calor, frío y sol','unos 60 min','El día fuerte de recuperación, y el único con spa frío. No te metas solo en el agua fría.',[
+ ['Pausa y agua','10 min','Bebe unos 500 ml y espera a que baje el pulso.'],
+ PS('10 min','Primera ronda.'),
+ ['Ducha rápida','30 s','Para quitarte el sudor.'],
+ ['Spa frío, fuera','{F}','Entra despacio soltando el aire. Sin meter la cabeza.'],
+ ['Solárium','5-10 min','Seco y con albornoz. Si no hay sol, descansa dentro.'],
+ PS('10 min','Segunda ronda.'),
+ ['Ducha y spa frío, fuera','{F}','Sal antes si tiritas fuerte o se te entumecen las manos.'],
+ ['Solárium o descanso','5-10 min','Espera a entrar en calor.'],
+ PC('10 min','Para acabar relajado.'),PF])]},
+{k:'J',n:'Jueves',t:'CrossFit',p:'Mañana toca pecho: ve suave en flexiones, fondos y press.',x:[
+ E('crossfit','Clase de CrossFit',r8(1,1),r8('60','60'),null,0,0,{nk:1,ru:'minutos',tip:'Si no vas al box, 4 rondas: 500 m de RowErg, 400 m de SkiErg, 1.000 m de BikeErg y 200 m en la cinta curva. Descansa 2 min entre rondas y no vayas al límite.'}),
+ SPA('spa_j','Spa: corto y opcional','unos 15 min','Solo si te da tiempo antes de que cierren. Si no, ducha, cena y a dormir.',[P1,PC('8-10 min','Suave, para bajar pulsaciones.'),PF])]},
+{k:'V',n:'Viernes',t:'Pecho, hombro y tríceps',p:'Deja 1-2 repeticiones en reserva en press y fondos.',x:[
+ LIS('cal_v','Calentamiento','8 min, antes',['SkiErg suave, 4 min', 'Aperturas con goma, 2 x 15', 'Flexiones lentas, 1 x 8', 'Press de menos a más: mancuernas de 14 x 12 y de 22 x 6']),
+ E('manc_plano','Press plano con mancuernas',r8(4,2),['10-12','10-12','8-10','10','8-10','8-10','8','10'],[30,30,32,32,34,34,36,24],120,2,{u:'kg cada una',tip:'Baja hasta notar bien el estiramiento.'}),
  E('fondos','Fondos con el torso inclinado',r8(3,2),['8-10','10-12','8-10','10','8','8-10','6-8','8'],[5,5,10,10,15,15,20,0],120,2.5,{u:'kg de lastre'}),
- E('contractora','Contractora',[3,3,3,3,4,4,4,2],r8('12-15','12'),null,90,2.5,{drop:1}),
- std('laterales','Elevaciones laterales',4,'12-15','12',60,1,{u:'kg cada una'}),
- std('abd_polea','Abdominales en polea',3,'12-15','12',60,2.5)]},
-{k:'D',n:'Domingo',t:'Descanso total',p:'Duerme y come bien. Paseo si te apetece.',x:[]},
-{k:'L',n:'Lunes',t:'Piernas',p:'Calienta 5-8 min y haz 2-3 series ligeras de sentadilla.',x:[
- std('sentadilla','Sentadilla',4,'6-8','6',180,2.5,{bar:1}),
- std('rumano','Peso muerto rumano',3,'8-10','8',150,2.5),
- std('prensa','Prensa',3,'10-12','10',120,5),
- E('zancadas','Zancadas con mancuernas',[0,0,2,2,2,2,2,0],r8('10','10'),null,90,2,{u:'kg cada una',ru:'por pierna'}),
- std('femoral','Curl femoral',3,'10-12','10',90,2.5),
- std('gemelo','Gemelo',4,'10-15','12',60,5)]}];
+ E('cruces_media','Cruces de polea media',[3,3,3,3,4,4,4,2],r8('12-15','12'),null,90,1.25,{u:'kg por lado',tip:'Manos al frente, a la altura del pecho.',drop:1}),
+ std('lat_polea','Laterales en polea',4,'12-15','12',60,1.25,{u:'kg por brazo'}),
+ std('tras_nuca','Tríceps tras nuca en polea',3,'10-12','10',75,2.5),
+ std('triceps','Tríceps en polea con cuerda',2,'10-12','10',60,2.5,{k0:20}),
+ LIS('est_v','Estiramientos','4 min, al acabar',['Pecho, con el brazo apoyado en un poste: 2 x 30 s por lado', 'Hombro, brazo cruzado por delante: 30 s por lado', 'Tríceps, codo por detrás de la cabeza: 30 s por lado']),
+ SPA('spa_v','Spa: relajar el torso','unos 30 min','Hoy sin spa frío: después de pesas puede frenar el crecimiento.',TOR)]},
+{k:'S',n:'Sábado',t:'Espalda y bíceps',p:'Tira con la espalda, no con los brazos. Hoy no hace falta spa: mañana tienes el largo.',x:[
+ LIS('cal_s','Calentamiento','8 min, antes',['RowErg suave, 5 min', 'Gato y vaca, a cuatro patas, 1 x 8', 'Colgarse de la barra, 2 x 20 s', 'Jalón de menos a más: 30 x 12 y 42,5 x 6']),
+ std('jalon_n','Jalón al pecho, agarre neutro',3,'8-10','8',120,2.5,{k0:55}),
+ std('gironda','Remo en polea baja, agarre estrecho',4,'10-12','10',90,2.5,{tip:'Pecho alto, junta las escápulas 1 s.'}),
+ std('remo_uni','Remo a una mano con mancuerna',3,'8-10','8',90,2,{ru:'por brazo'}),
+ std('face_pull','Face pull en polea',3,'12-15','12',60,2.5),
+ std('curl_barra','Curl con barra de pie',3,'8-10','8',90,2.5),
+ std('bayesian','Curl bayesian en polea',3,'10-12','10',60,1.25,{u:'kg por brazo',k0:7.5}),
+ std('rueda','Rueda abdominal',3,'10-15','8',60,0,{nk:1}),
+ LIS('est_s','Estiramientos','4 min, al acabar',['Dorsal, agarrado a una barra: 30 s por lado', 'Postura del niño: 45 s', 'Bíceps y antebrazo, palma en la pared: 30 s por lado'])]},
+{k:'D',n:'Domingo',t:'Spa tranquilo',p:'Para relajarte: sin pesas ni cardio. Bebe agua entre rondas.',x:[
+ SPA('spa_d','Spa largo y tranquilo','unos 60 min','Para descansar. Sin prisa y sin spa frío: basta con un cubo.',[
+ P1,PS('10 min','Primera ronda.'),
+ ['Cubo de agua fría','unos segundos','Piernas, brazos y espalda. Nunca de golpe en la cabeza.'],
+ ['Solárium','10 min','En verano, crema SPF 30-50 y evita de 12:00 a 17:00. Nada de cabinas UVA.'],
+ PS('8-10 min','Segunda ronda.'),
+ ['Descanso y agua','5 min','Sentado.'],
+ PC('10-15 min','Sal despacio y agarrado.'),PF])]}];
+// Ejercicios de rutinas anteriores: se conservan para que su historial siga en Progreso
+const VIEJOS=[
+ E('sauna','Sauna',r8(2,2),r8('10','10'),null,0,0,{nk:1,ru:'minutos'}),E('frio','Spa frío',r8(2,2),r8('30','30'),null,0,0,{nk:1,ru:'segundos'}),
+ std('inc_manc','Press inclinado con mancuernas',3,'8-10','8',120,2),std('contractora','Contractora',3,'12-15','12',90,2.5),
+ std('dominadas','Dominadas',4,'6-10','8',150,2.5),std('remo_barra','Remo con barra',3,'8-10','8',120,2.5),
+ std('remo_polea','Remo en polea',3,'10-12','10',90,2.5),
+ std('curl','Curl de bíceps',3,'10-12','10',75,1),std('martillo','Curl martillo',2,'10-12','10',60,1),
+ std('laterales','Elevaciones laterales',4,'12-15','12',60,1),std('lat_polea_a','Laterales en polea, pecho A',3,'12-15','12',60,1.25),
+ std('prensa','Prensa',3,'10-12','10',120,5),std('femoral','Curl femoral',3,'10-12','10',90,2.5),
+ std('plancha','Plancha',3,'40-60','40',60,0,{nk:1,ru:'segundos'})];
 let modo='c';try{modo=localStorage.getItem('entreno-modo')||'c'}catch{}
 // El horario lo escribe cada uno en su móvil: no está en este archivo
 const linea=l=>{const m=l.trim().match(/^([\d:]+(?:\s*-\s*[\d:]+)?)\s+(.+)$/);return m?[m[1],m[2]]:['',l.trim()]};
 const texto=()=>D0.hor?.[modo]?.[d]||'';
-function hor(){const x=texto().split('\n').filter(l=>l.trim()).map(linea),m=x.find(a=>/entreno|crossfit|correr/i.test(a[1]));
- $('hs').textContent=!x.length?'Añade tu horario':m?'Horario: '+m[1].match(/entreno|crossfit|correr/i)[0].toLowerCase()+' '+(m[0]||'a tu hora'):'Horario del día';
+function hor(){const x=texto().split('\n').filter(l=>l.trim()).map(linea),m=x.find(a=>/entreno|crossfit|correr|spa/i.test(a[1]));
+ $('hs').textContent=!x.length?'Añade tu horario':m?'Horario: '+m[1].match(/entreno|crossfit|correr|spa/i)[0].toLowerCase()+' '+(m[0]||'a tu hora'):'Horario del día';
  $('hl').innerHTML=x.map(a=>`<li><b>${esc(a[0])}</b><span>${esc(a[1])}</span></li>`).join('');
  $('hed').hidden=true;$('hb').hidden=false;$('hb').textContent=x.length?'Cambiar este día':'Escribir este día';
  document.querySelectorAll('.modo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==modo))}
@@ -187,9 +258,14 @@ $('hb').onclick=()=>{$('ht').value=texto();$('hed').hidden=false;$('hb').hidden=
 $('hg').onclick=()=>{const h=D0.hor||={c:[],v:[]};h[modo][d]=$('ht').value.slice(0,2000);for(const k of'cv')h[k]=Array.from({length:7},(_,i)=>h[k][i]||'');touch();hor()};
 document.querySelector('.modo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;modo=b.dataset.m;try{localStorage.setItem('entreno-modo',modo)}catch{}hor()});
 const DK='mi-entreno-datos';
-let D0={ini:'2026-12-22',sesiones:{}};
+let D0={v:2,ini:'2026-12-21',sesiones:{}};
 const valid=o=>o&&typeof o=='object'&&o.sesiones&&typeof o.sesiones=='object'&&!Array.isArray(o.sesiones);
-const read=()=>{const o=JSON.parse(localStorage.getItem(DK));if(valid(o))D0={ini:'2026-12-22',...o}};
+// Las copias anteriores empezaban la semana en martes: se pasan a lunes, con el horario del nuevo reparto
+const alDia=o=>{if(o.v>=2)return o;o={...o,v:2};
+ if(typeof o.ini=='string'&&/^\d{4}-\d\d-\d\d$/.test(o.ini)){const[y,m,x]=o.ini.split('-').map(Number),f=new Date(y,m-1,x);f.setDate(f.getDate()-(f.getDay()+6)%7);o.ini=f.getFullYear()+'-'+String(f.getMonth()+1).padStart(2,'0')+'-'+String(f.getDate()).padStart(2,'0')}else delete o.ini;
+ const h=o.hor;if(Array.isArray(h?.c)&&Array.isArray(h?.v)){const g=a=>[a[6],a[1],a[3],a[2],a[1],a[4],a[5]].map(x=>x||'');o.hor={c:g(h.c),v:g(h.v)}}
+ return o};
+const read=()=>{let o=JSON.parse(localStorage.getItem(DK));if(valid(o)&&(o=alDia(o)))D0={ini:'2026-12-21',...o}};
 let okLS=true;try{read()}catch{okLS=false}
 const dateOf=(w,d)=>{const[y,m,x]=D0.ini.split('-').map(Number);return new Date(y,m-1,x+w*7+d)};
 const key=(w,d)=>{const a=dateOf(w,d);return a.getFullYear()+'-'+String(a.getMonth()+1).padStart(2,'0')+'-'+String(a.getDate()).padStart(2,'0')};
@@ -201,7 +277,7 @@ const num=s=>{const v=parseFloat(String(s).replace(',','.'));return isFinite(v)&
 const sets=(e,k=key(w,d))=>merge(k).ejercicios[e.id]?.series||[];
 const done=(e,k)=>sets(e,k).filter(x=>x&&x.hecha);
 const last=e=>{const c=key(w,d),k=Object.keys(D0.sesiones).filter(k=>k<c&&done(e,k).length).sort().pop();return k?done(e,k):null};
-const kgOf=(e,i)=>{const s=sets(e);for(let j=i;j>=0;j--)if(s[j]?.kg!=null)return s[j].kg;if(e.kg)return e.kg[w];const l=last(e);return l&&l[0].kg!=null?l[0].kg:e.zero?0:null};
+const kgOf=(e,i)=>{const s=sets(e);for(let j=i;j>=0;j--)if(s[j]?.kg!=null)return s[j].kg;if(e.kg)return e.kg[w];const l=last(e);return l&&l[0].kg!=null?l[0].kg:e.k0??(e.zero?0:null)};
 const goal=e=>{const m=e.r[w].match(/\d+/g);return+m[m.length-1]};
 const say=t=>$('st').textContent=t;
 function put(e,i,o){
@@ -226,24 +302,45 @@ function head(){
  const g=e&&kgOf(e,0);$('bar').innerHTML=g>=20?plates(g):'';prog()}
 function prog(){let t=0,h=0;for(const e of xs()){t+=e.s[w];h+=sets(e).filter(s=>s.hecha).length}$('pg').style.width=(t?Math.min(100,h/t*100):0)+'%'}
 const box=(id,f,v,ph,u)=>`<div class="num"><button data-f="${f}" data-s="-1" aria-label="Menos ${u}">−</button><input id="${id}" data-f="${f}" inputmode="decimal" autocomplete="off" value="${esc(fmt(v))}" placeholder="${esc(ph)}" aria-label="${u}"><button data-f="${f}" data-s="1" aria-label="Más ${u}">+</button><span>${u}</span></div>`;
-function card(e){
+function spa(e){const s=sets(e),nx=e.pasos.findIndex((_,i)=>!s[i]?.hecha);
+ return `<h2>${e.n}</h2><p>${e.dur}</p><p>${e.nota}</p>`+e.pasos.map((x,i)=>`<div class="set paso${s[i]?.hecha?' ya':i===nx?' toca':''}" data-i="${i}"><b class="nu">${i+1}</b><div><strong>${x[0]}</strong> <em>${x[1].replace('{F}',FRIO[w])}</em><small>${x[2]}</small></div><button class="ck" aria-pressed="${!!s[i]?.hecha}" aria-label="Paso ${i+1} hecho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg></button></div>`).join('')+'<p class="av">Deja el móvil fuera de la sauna y del agua. Si te mareas, sal, siéntate y bebe.</p>'}
+function lis(e){const h=!!sets(e)[0]?.hecha;
+ return `<div class="set lis" data-i="0"><div><h2>${e.n}</h2><p>${e.dur}</p><ol>${e.lista.map(x=>`<li><span>${x}</span></li>`).join('')}</ol></div><button class="ck" aria-pressed="${h}">${h?'Hecho':'Marcar como hecho'}</button></div>`}
+function card(e){if(e.pasos)return spa(e);if(e.lista)return lis(e);
  const s=sets(e),l=last(e),n=Math.max(e.s[w],s.length),ru=e.ru||'reps';
  const rs=e.d>=60?(e.d%60?fmt(e.d/60).replace('1,25','75 s').replace('2,5','2,5 min').replace('1,5','90 s'):e.d/60+' min'):'';
  const nx=Array.from({length:n},(_,i)=>i).find(i=>!s[i]?.hecha);
  let h=`<h2>${e.n}</h2><p>${e.s[w]} x ${e.r[w]}${e.ru?' '+e.ru:''}${rs?', descanso '+(rs.length<2?rs+' min':rs):''}</p>`;
  if(e.tip)h+=`<p>${e.tip}</p>`;
  if(e.drop&&w>1&&w<7)h+='<p>Última serie al fallo; baja un 25 % y sigue.</p>';
- if(!e.kg&&!e.nk&&!e.zero&&!l)h+='<p>Elige un peso que te deje 1-2 repeticiones en reserva.</p>';
+ if(!e.kg&&!e.nk&&!e.zero&&e.k0==null&&!l)h+='<p>Elige un peso que te deje 1-2 repeticiones en reserva.</p>';
  if(l)h+=`<p>La última vez: ${l.map(x=>(x.kg!=null&&!e.nk?fmt(x.kg)+' x ':'')+fmt(x.reps)).map(esc).join(' · ')}</p>`;
  for(let i=0;i<n;i++)h+=`<div class="set${e.nk?' one':''}${s[i]?.hecha?' ya':i===nx&&i>0?' toca':''}" data-i="${i}">${e.nk?'':box(e.id+'k'+i,'kg',kgOf(e,i),'kg',e.u||'kg')}${box(e.id+'r'+i,'reps',s[i]?.reps,e.r[w].replace(' o más','+'),ru)}<button class="ck" aria-pressed="${!!s[i]?.hecha}" aria-label="Serie ${i+1} hecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg></button></div>`;
  return h}
-function draw(){head();hor();$('list').innerHTML=xs().map(e=>`<section class="ex" data-e="${e.id}">${card(e)}</section>`).join('');$('nota').value=merge(key(w,d)).nota||''}
+// Partes del día: calentamiento, entreno con estiramiento, y spa
+const FAS={c:['Calentamiento','Prepara el cuerpo'],e:['Entreno','A por las series'],r:['Spa','Suelta y recupera']};
+let fase='e';
+const fde=e=>e.id.startsWith('cal_')?'c':e.pasos?'r':'e';
+const lote=f=>xs().filter(e=>fde(e)==f),hay=()=>['c','e','r'].filter(f=>lote(f).length);
+const cta=f=>lote(f).reduce((a,e)=>[a[0]+sets(e).filter(x=>x.hecha).length,a[1]+e.s[w]],[0,0]);
+const llena=f=>{const[a,b]=cta(f);return b>0&&a>=b};
+const nom=f=>f=='e'&&lote(f).some(e=>e.lista)?'Entreno y estiramiento':FAS[f][0];
+function fases(){const h=hay();$('ve').dataset.f=fase;$('fas').hidden=h.length<2;
+ $('fas').innerHTML=h.map(f=>`<button data-f="${f}" aria-pressed="${f==fase}">${nom(f)}${llena(f)?' ✓':''}</button>`).join('');
+ if(!h.length){$('cab').innerHTML='';$('sig').hidden=true;return}
+ const n=lote(fase).filter(e=>fase!='e'||!e.lista),a=n.reduce((t,e)=>t+sets(e).filter(x=>x.hecha).length,0),b=n.reduce((t,e)=>t+e.s[w],0);
+ $('cab').innerHTML=`<div><h2>${FAS[fase][0]}</h2><span>${fase=='e'&&nom('e')!='Entreno'?'Al final, estiramientos':FAS[fase][1]}</span></div>`+(fase=='c'?'':`<b>${a}<small> de ${b}${fase=='r'?' pasos':n.some(e=>!e.nk)?' series':''}</small></b>`);
+ const q=h[h.indexOf(fase)+1];$('sig').hidden=!q;if(q){$('sig').dataset.f=q;$('sig').textContent='Siguiente: '+nom(q).toLowerCase();$('sig').className=llena(fase)?'listo':''}}
+function irA(f){fase=f;draw(1);$('fas').hidden||scrollTo({top:$('cab').offsetTop-$('fas').offsetHeight-8})}
+$('fas').addEventListener('click',e=>{const b=e.target.closest('button');if(b)irA(b.dataset.f)});
+$('sig').onclick=()=>irA($('sig').dataset.f);
+function draw(q){if(q!==1||!hay().includes(fase)){const h=hay();fase=h.find(f=>!llena(f))||h[0]||'e'}head();hor();fases();$('list').innerHTML=lote(fase).map(e=>`<section class="ex${e.pasos?' spa':''}" data-e="${e.id}">${card(e)}</section>`).join('');$('nota').value=merge(key(w,d)).nota||''}
 const at=t=>{const c=t.closest('.ex');return c&&{c,e:DAYS[d].x.find(e=>e.id==c.dataset.e),i:+t.closest('.set')?.dataset.i}};
 $('list').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const{c,e,i}=at(b),s=sets(e)[i]||{};
- if(b.classList.contains('ck')){const on=!s.hecha;put(e,i,{hecha:on,kg:e.nk?null:kgOf(e,i),reps:s.reps??(on?goal(e):null)});if(on&&e.d)start(e.d);if(on){wake();awake()}}
+ if(b.classList.contains('ck')){const on=!s.hecha;put(e,i,{hecha:on,kg:e.nk?null:kgOf(e,i),reps:e.pasos||e.lista?null:s.reps??(on?goal(e):null)});if(on&&e.d)start(e.d);if(on){wake();awake()}}
  else{const kg=b.dataset.f=='kg',step=kg?e.st||1:e.ru=='segundos'?5:1,cur=kg?kgOf(e,i):s.reps??goal(e)-(s.reps==null&&b.dataset.s>0?step:0);put(e,i,{[b.dataset.f]:Math.max(0,(cur??0)+step*b.dataset.s)})}
  const sel=b.classList.contains('ck')?'.ck':`button[data-f="${b.dataset.f}"][data-s="${b.dataset.s}"]`;
- c.innerHTML=card(e);c.querySelector(`.set[data-i="${i}"] ${sel}`)?.focus({preventScroll:true});head()});
+ c.innerHTML=card(e);c.querySelector(`.set[data-i="${i}"] ${sel}`)?.focus({preventScroll:true});head();fases();if(e.id.startsWith('cal_')&&sets(e)[0]?.hecha)irA('e')});
 $('list').addEventListener('input',ev=>{const{e,i}=at(ev.target);put(e,i,{[ev.target.dataset.f]:num(ev.target.value)})});
 $('list').addEventListener('change',ev=>{const{c,e}=at(ev.target);setTimeout(()=>{if(!c.contains(document.activeElement)||document.activeElement.tagName!='INPUT'){c.innerHTML=card(e);head()}},150)});
 $('nota').addEventListener('input',()=>{const k=key(w,d),p=D0.sesiones[k]||={};p.fecha=k;p.semana=w+1;p.entreno=DAYS[d].t;p.nota=$('nota').value;touch()});
@@ -271,8 +368,8 @@ $('skip').onclick=()=>{clearInterval(tick);clearTimeout(tick);calla();$('rest').
 let lock=null;async function awake(){try{if(!lock||lock.released)lock=await navigator.wakeLock.request('screen')}catch{}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(lock)awake();if(ac&&!$('rest').hidden){wake();const q=(end-Date.now())/1000;if(q>0)prep(q)}});
 // Progreso
-const ALL=DAYS.flatMap(x=>x.x);
-$('sel').innerHTML=DAYS.filter(x=>x.x.length).map(x=>`<optgroup label="${x.t}">${x.x.map(e=>`<option value="${e.id}">${e.n}</option>`).join('')}</optgroup>`).join('');
+const ALL=[...DAYS.flatMap(x=>x.x),...VIEJOS];
+$('sel').innerHTML=DAYS.filter(x=>x.x.some(e=>!e.pasos&&!e.lista)).map(x=>`<optgroup label="${x.t}">${x.x.filter(e=>!e.pasos&&!e.lista).map(e=>`<option value="${e.id}">${e.n}</option>`).join('')}</optgroup>`).join('')+(v=>v.length?`<optgroup label="Rutina anterior">${v.map(e=>`<option value="${e.id}">${e.n}</option>`).join('')}</optgroup>`:'')(VIEJOS.filter(e=>Object.values(D0.sesiones).some(s=>s.ejercicios?.[e.id])));
 const dia=k=>new Date(k+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'});
 function prg(){
  const e=ALL.find(e=>e.id==$('sel').value),f=e.nk?'reps':'kg',u=e.nk?(e.ru||'reps'):'kg';
@@ -298,20 +395,20 @@ $('exp').onclick=async()=>{
  catch(e){msg(e.name=='AbortError'?'Copia cancelada.':'No se ha podido crear la copia.')}};
 $('imp').onclick=()=>$('arch').click();
 $('arch').onchange=async()=>{const f=$('arch').files[0];if(!f)return;
- try{const o=JSON.parse(await f.text());if(!valid(o))throw 0;let n=0;
+ try{let o=JSON.parse(await f.text());if(!valid(o))throw 0;o=alDia(o);let n=0;
   for(const[k,x]of Object.entries(o.sesiones)){if(!/^\d{4}-\d\d-\d\d$/.test(k)||!x||typeof x!='object')continue;
    const ej={};for(const e of ALL){const v=x.ejercicios?.[e.id];if(Array.isArray(v?.series))ej[e.id]={nombre:e.n,series:v.series.slice(0,20).map(s=>({kg:num(s?.kg),reps:num(s?.reps),hecha:!!s?.hecha}))}}
    D0.sesiones[k]={fecha:k,semana:+x.semana||null,entreno:String(x.entreno||''),nota:String(x.nota||''),ejercicios:ej};n++}
   let ch=false;if(['c','v'].every(m=>Array.isArray(o.hor?.[m]))){D0.hor={};for(const m of'cv')D0.hor[m]=Array.from({length:7},(_,i)=>String(o.hor[m][i]||'').slice(0,2000));ch=true}
   if(touch()){draw();msg(ch&&!n?'Horario recuperado.':n==1?'Recuperado 1 entreno.':`Recuperados ${n} entrenos.`)}else msg('No hay espacio para guardar esos datos.')}
  catch{msg('Ese archivo no es una copia de Mi entreno.')}$('arch').value=''};
-$('ini').onchange=()=>{const v=$('ini').value;if(!v)return;if(new Date(v+'T12:00').getDay()!=2){msg('Elige un martes.');$('ini').value=D0.ini;return}D0.ini=v;touch();hoy();draw();msg('El bloque empieza el '+dia(v)+'.')};
+$('ini').onchange=()=>{const v=$('ini').value;if(!v)return;if(new Date(v+'T12:00').getDay()!=1){msg('Elige un lunes.');$('ini').value=D0.ini;return}D0.ini=v;touch();hoy();draw();msg('El bloque empieza el '+dia(v)+'.')};
 function ver(v){vista=v;for(const x of'epc')$('v'+x).hidden=x!=v;$('he').hidden=v!='e';$('h2').hidden=v=='e';
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));
  $('t2').textContent=v=='p'?'Progreso':'Copia y ajustes';$('s2').textContent=v=='p'?'Tu mejor serie de cada día.':'Para no perder nunca tu historial.';
  msg('');if(v=='p')prg();if(v=='c')cop();scrollTo(0,0)}
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)ver(b.dataset.v)};
-addEventListener('storage',e=>{if(e.key==DK){try{read()}catch{}draw()}});
+addEventListener('storage',e=>{if(e.key==DK){try{read()}catch{}draw(1)}});
 draw();ver('e');say(okLS?'Se guarda en este dispositivo':'Este navegador no deja guardar datos');
 navigator.storage?.persist?.().catch(()=>{});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
